@@ -1,4 +1,3 @@
-// 仅重选经典篇。山水篇需要按章节复测难度和收印路线。
 // 离线挑关卡：每关生成一批候选打分，挑最贴近目标的种子写回 src/game.html
 // 挑战模式：按开局可消对数、模拟玩家必须自己推的比例和「打开局面」次数打分
 // 爽玩模式：只看开局宽松度和「推一下爆一串」的次数，越多越好
@@ -20,11 +19,11 @@ for (const mode of ['challenge', 'casual']) {
   const seeds = [];
   const rows = [];
   for (let L = 1; L <= MAX; L++) {
-    const P = E.levelParams(L, mode, true);
+    const P = E.levelParams(L, mode);
     const candidates = P.script ? 400 : mode === 'casual' ? 30 : L <= 10 ? 36 : 20;
     let best = null, bestScore = -Infinity;
     for (let s = 0; s < candidates; s++) {
-      const g = E.generateSeed(L, s, mode, true);
+      const g = E.generateSeed(L, s, mode);
       if (!g) continue;
       const quick = E.scoreLevel(g, 0);
       if (P.script || mode === 'casual') { if (quick > bestScore) { bestScore = quick; best = g; } if (P.script && quick > 0) break; continue; }
