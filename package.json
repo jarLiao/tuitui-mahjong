@@ -1,0 +1,11 @@
+{
+  "name": "tuitui-mahjong",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/check.mjs 60 && node scripts/interaction-check.mjs && node scripts/feedback-check.mjs && node scripts/tour-check.mjs"
+  },
+  "devDependencies": {
+    "terser": "5.51.4"
+  }
+}

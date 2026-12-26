@@ -8,9 +8,10 @@ const E = loadEngine();
 const same = (a, b) => a.t === b.t && a.a === b.a && a.b === b.b && (a.t === 0 || (a.d === b.d && a.k === b.k));
 const legal = (b, m) => E.listMoves(b, false).some(x => same(x, m) || (m.t === 0 && x.t === 0 && x.a === m.b && x.b === m.a));
 let fail = 0, shuffles = 0, shuffleFail = 0, slowest = 0;
+for (const classic of [false, true])
 for (const mode of ['challenge', 'casual'])
 for (let L = 1; L <= MAX; L++) {
-  const g = E.generate(L, mode), tag = `${mode === 'casual' ? '爽玩' : '挑战'}第 ${L} 关`;
+  const g = E.generate(L, mode, classic), tag = (classic ? '经典篇' : '山水篇') + `${mode === 'casual' ? '爽玩' : '挑战'}第 ${L} 关`;
   let b = E.cp(g.b);
   for (const m of g.ops) {
     if (!legal(b, m)) { console.log(`${tag}：标准解第 ${g.ops.indexOf(m) + 1} 步不合法`, m); fail++; break; }
